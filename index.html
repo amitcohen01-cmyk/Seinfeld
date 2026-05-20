@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סיינפלד - אתר המעריצים העברי</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Miriam+Libre:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Miriam Libre', sans-serif;
+            background-color: #111;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        #artboard {
+            width: 1920px;
+            height: 1080px;
+            background-color: #fcc101;
+            position: relative;
+            overflow: hidden;
+            transform-origin: center center;
+            flex-shrink: 0;
+        }
+
+        .star-interactive {
+            cursor: pointer;
+            transition: none;
+        }
+
+        .star-interactive:hover {
+            filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(255, 255, 255, 0.4));
+            z-index: 40;
+        }
+
+        .star-interactive:hover .burst-shape {
+            transform: scale(1.04) rotate(-6deg); 
+        }
+
+        .rotate-right-hover:hover .burst-shape {
+            transform: scale(1.04) rotate(6deg);
+        }
+
+        .burst-shape {
+            background-color: #eb2831;
+            clip-path: polygon(50% 0%, 59% 21%, 79% 11%, 73% 31%, 95% 35%, 81% 50%, 95% 65%, 73% 69%, 79% 89%, 59% 79%, 50% 100%, 41% 79%, 21% 89%, 27% 69%, 5% 65%, 19% 50%, 5% 35%, 27% 31%, 21% 11%, 41% 21%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #f0b114;
+            font-weight: bold;
+            width: 100%;
+            height: 100%;
+            transition: transform 0s;
+        }
+
+        .burst-text {
+            font-family: 'Miriam Libre', sans-serif;
+            transform: rotate(-5deg);
+            padding: 20px;
+            font-size: 26px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0px rgba(0,0,0,1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+
+        .dvd-menu-box {
+            background-color: #FFFDF2;
+            border: 6px solid #fcc101;
+            border-radius: 0;
+            box-shadow: 10px 10px 0px rgba(0,0,0,1);
+            color: #111;
+            font-family: 'Miriam Libre', sans-serif;
+            padding: 3rem;
+        }
+
+        .ep-card-img {
+            border: 8px solid #eb2831;
+            cursor: pointer;
+            transition: transform 0s, filter 0s;
+        }
+        .ep-card-img:hover { 
+            transform: scale(1.05) rotate(-2deg); 
+            filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(255, 255, 255, 0.4));
+            z-index: 40;
+            position: relative;
+        }
+
+        .back-arrow {
+            text-shadow: 4px 4px 0px rgba(0,0,0,1);
+            transition: transform 0s, filter 0s;
+            cursor: pointer;
+        }
+        .back-arrow:hover {
+            transform: scale(1.1) translateX(-5px);
+            filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(255, 255, 255, 0.4));
+        }
+
+        .snappy-hover {
+            transition: transform 0s, filter 0s;
+            cursor: pointer;
+        }
+        .snappy-hover:hover {
+            transform: scale(1.05) rotate(-2deg);
+            filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(255, 255, 255, 0.4));
+            z-index: 40;
+            position: relative;
+        }
+        
+        .close-btn {
+            transition: filter 0s, color 0s;
+        }
+        .close-btn:hover {
+            filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.9)) drop-shadow(0px 0px 15px rgba(255, 255, 255, 0.4));
+        }
+
+        .svg-char-click {
+            fill: transparent;       
+            stroke: transparent;     
+            cursor: pointer;
+            transition: none;        
+            pointer-events: auto;    
+        }
+
+        #homeScreen, #episodesScreen, #shopScreen { width: 100%; height: 100%; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div id="artboard">
+        <div id="homeScreen">
+            <div class="absolute top-[20px] left-1/2 transform -translate-x-1/2 flex flex-col items-center z-20 w-full">
+                <img src="logo.png" alt="לוגו" class="w-[600px] h-auto object-contain mr-[40px]">
+            </div>
+
+            <div class="absolute top-[80px] right-[150px] w-[350px] h-[350px] z-30 star-interactive" style="transform: rotate(25deg);" onclick="showEpisodes()">
+                <div class="burst-shape">
+                    <span class="burst-text" style="transform: rotate(-10deg);">לחצו כאן<br>לפרקים אייקונים</span>
+                </div>
+            </div>
+
+            <div class="absolute top-[350px] left-[60px] w-[350px] h-[350px] z-30">
+                <div class="w-full h-full absolute inset-0 star-interactive rotate-right-hover" style="transform: rotate(-8deg);">
+                    <div class="burst-shape">
+                        <span class="burst-text">לחצו על כל דמות<br>למידע עליה!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-[150px] right-[100px] w-[350px] h-[350px] z-30 star-interactive" style="transform: rotate(15deg);" onclick="showShop()">
+                <div class="burst-shape">
+                    <span class="burst-text">לחצו כאן למעבר<br>לחנות המעריצים</span>
+                </div>
+            </div>
+
+            <div class="absolute bottom-[15px] left-1/2 transform -translate-x-1/2 w-[1100px] h-[650px] z-10">
+                <img src="group-photo.png" alt="החבורה" class="w-full h-full object-contain">
+                <svg viewBox="0 0 1100 650" class="absolute top-0 left-0 w-full h-full z-20 pointer-events-none">
+                    <polygon class="svg-char-click" points="658,584,674,556,697,515,690,492,668,357,636,320,686,474,639,289,660,266,671,236,671,199,691,182,716,165,762,154,798,165,829,193,843,210,858,244,865,273,869,301,884,338,904,354,966,397,1013,457,1036,501,1071,559,1080,599,1082,613,960,612,889,612,788,613,727,616,661,615,691,457,708,449,697,421,679,397,643,612,653,624" onclick="openModal('ג\'ורג\' קוסטנזה, דמות המבוססת באופן רופף על יוצר הסדרה לארי דייוויד, הוא חברו הטוב ביותר של ג\'רי וחלק מהחבורה המרכזית יחד עם איליין וקריימר. הוא מתאר את עצמו כ&quot;גבר נמוך, מוצק, קירח וקשה-תפיסה&quot; שנוטה תמיד להיכשל בחיים. עם זאת, ג\'ורג\' אינו טיפש מוחלט; הוא מפגין אינטליגנציה מסוימת דרך עבודתו במועדון הבייסבול ינקיז (Yankees), ובתפקידו כיד-ימינו ואיש סודו של ג\'רי.', 'ג\'ורג\' קוסטנזה')"></polygon>
+                    <polygon class="svg-char-click" points="673,395,687,417,700,444,679,456,672,488,690,506,688,532,669,552,640,589,629,602,613,601,531,499,546,338,484,238,419,198,421,127,425,105,432,89,446,68,464,51,486,40,515,36,541,33,567,45,589,65,598,84,611,106,622,128,625,140,628,155,619,175,621,194,620,222,623,236,623,257,643,254,657,251,654,276,629,308,637,342,650,354,663,368" onclick="openModal('ג\'רי סיינפלד הוא קומיקאי כריזמטי ומרוכז בעצמו בשנות ה-30 לחייו, המתגורר במנהטן. בזכות הנטייה שלו לזהות את האבסורדי שבחיי היומיום והיותו דמות &quot;נורמלית&quot; אך משעשעת, הוא הצליח ליצור חיבור ייחודי עם הקהל ברחבי העולם, שזיהה את עצמו בתכונותיו האנושיות והפגומות.', 'ג\'רי סיינפלד')"></polygon>
+                    <polygon class="svg-char-click" points="401,208,478,215,555,339,564,411,555,434,539,445,526,483,532,501,565,523,591,566,607,611,345,615,338,577,339,495,341,442,319,388,343,305" onclick="openModal('איליין בניס היא אחת מחברותיו הטובות ביותר של ג\'רי סיינפלד, וחלק מהחבורה יחד עם ג\'ורג\' וקריימר. כבת זוגו לשעבר של ג\'רי, היא מכירה אותו היטב ומוסיפה עומק משמעותי לסדרה, המאפשר לצופים להבין טוב יותר את ג\'רי ואת שאר הדמויות.', 'איליין בניס')"></polygon>
+                    <polygon class="svg-char-click" points="37,612,31,549,38,469,41,412,51,366,81,343,114,335,147,327,177,313,190,289,204,277,223,263,208,242,205,210,202,182,208,138,234,116,259,96,294,62,318,57,346,64,368,83,380,107,391,135,401,174,408,195,396,230,368,267,339,338,321,388,339,419,337,611" onclick="openModal('קריימר הוא שכנו של ג\'רי המתגורר בדירה ממול . הוא חבר של ג\'ורג\' ואיליין, ומתנהל כ&quot;רוח חופשית&quot; ללא עבודה קבועה; הוא מצליח לשרוד בדרכים מסתוריות תוך שהוא מחליף עבודות מזדמנות שמעולם לא מחזיקות מעמד.', 'קוזמו קריימר')"></polygon>
+                </svg>
+            </div>
+        </div>
+
+        <div id="episodesScreen" class="hidden flex flex-col items-center p-20">
+            <button onclick="showHome()" class="back-arrow absolute top-10 left-10 text-[100px] font-bold text-[#eb2831] leading-none">&larr;</button>
+            <div class="bg-[#eb2831] text-[#f0b114] text-7xl p-8 px-20 font-bold mb-20 shadow-[10px_10px_0px_rgba(0,0,0,1)] mt-4 transform rotate-2">פרקים אייקונים</div>
+            <div class="flex gap-20 justify-center w-full mt-32">
+                <div class="flex flex-col items-center cursor-pointer" onclick="openModal('בעליו של דוכן המרק החביב על החבורה מעניש את איליין בהרחקה של שנתיים מהדוכן, והיא מחליטה לנקום', 'סופ נאצי')">
+                    <img src="soup-nazi.png" class="ep-card-img w-[400px] h-[400px] object-cover mb-8">
+                    <div class="text-[#eb2831] text-5xl font-bold">סופ נאצי</div>
+                </div>
+                <div class="flex flex-col items-center cursor-pointer" onclick="openModal('ג\'ורג\' מגלה שלאביו צמחו שדיים, מה שנותן לקרמר רעיון - להמציא חזייה לגברים. ג\'רי מסתבך כשהוא מסכים להחליף את השוער בבניין של מר פיט, הבוס של איליין, וקרמר מעמיד פנים שהוא שודד את ג\'ורג\'.', 'החזייה')">
+                    <img src="bra-episode.png" class="ep-card-img w-[400px] h-[400px] object-cover mb-8">
+                    <div class="text-[#eb2831] text-5xl font-bold">החזייה</div>
+                </div>
+                <div class="flex flex-col items-center cursor-pointer" onclick="openModal('איליין גורמת לרץ מרתון שהתארח בביתה לאחר למרוץ, וג\'רי לוקח על עצמו להביא אותו למרוץ בזמן. הבוס של ג\'ורג\' בטוח שהוא עובד קשה מדי. חום גופו של קרמר עולה כשהוא רוכש אביזר אמבטיה חדש.', 'האמבטיה')">
+                    <img src="hot-tub-episode.png" class="ep-card-img w-[400px] h-[400px] object-cover mb-8">
+                    <div class="text-[#eb2831] text-5xl font-bold">האמבטיה</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="shopScreen" class="hidden flex flex-col items-center p-20">
+            <button onclick="showHome()" class="back-arrow absolute top-10 left-10 text-[100px] font-bold text-[#eb2831] leading-none">&larr;</button>
+            <div class="absolute top-12 right-20 text-[#eb2831]">
+                <div class="relative">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="2"></circle>
+                        <circle cx="20" cy="21" r="2"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <div id="cartBadge" class="hidden absolute -top-4 -left-4 bg-[#f0b114] text-[#eb2831] rounded-full w-10 h-10 flex items-center justify-center font-black text-2xl border-[3px] border-[#eb2831]">0</div>
+                </div>
+            </div>
+            <div class="bg-[#eb2831] text-[#f0b114] text-7xl p-8 px-20 font-bold mb-20 shadow-[10px_10px_0px_rgba(0,0,0,1)] mt-4 transform rotate-2">חנות המעריצים</div>
+            <div class="flex gap-16 justify-center w-full mt-10">
+                <div class="flex flex-col items-center">
+                    <div class="border-[6px] border-[#eb2831] w-[450px] h-[450px] flex flex-col items-center justify-between p-6 mb-8">
+                        <img src="shop-bra.png" class="w-full h-[250px] object-contain">
+                        <div class="text-[#eb2831] text-4xl font-bold text-center leading-tight">חזייה לגבר<br>100 ש"ח</div>
+                    </div>
+                    <button onclick="addToCart()" class="snappy-hover bg-[#eb2831] text-[#f0b114] text-4xl font-bold py-4 px-12 flex items-center justify-center gap-6 w-full shadow-[6px_6px_0px_rgba(0,0,0,1)]">
+                        הוסף לעגלה
+                        <span class="text-6xl font-black leading-none mb-2">+</span>
+                    </button>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="border-[6px] border-[#eb2831] w-[450px] h-[450px] flex flex-col items-center justify-between p-6 mb-8">
+                        <img src="shop-puffy-shirt.png" class="w-full h-[250px] object-contain">
+                        <div class="text-[#eb2831] text-4xl font-bold text-center leading-tight">חולצה פאפית<br>100 ש"ח</div>
+                    </div>
+                    <button onclick="addToCart()" class="snappy-hover bg-[#eb2831] text-[#f0b114] text-4xl font-bold py-4 px-12 flex items-center justify-center gap-6 w-full shadow-[6px_6px_0px_rgba(0,0,0,1)]">
+                        הוסף לעגלה
+                        <span class="text-6xl font-black leading-none mb-2">+</span>
+                    </button>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="border-[6px] border-[#eb2831] w-[450px] h-[450px] flex flex-col items-center justify-between p-6 mb-8">
+                        <img src="shop-yogurt.png" class="w-full h-[250px] object-contain">
+                        <div class="text-[#eb2831] text-4xl font-bold text-center leading-tight">יוגורט ללא שומן<br>34 ש"ח</div>
+                    </div>
+                    <button onclick="addToCart()" class="snappy-hover bg-[#eb2831] text-[#f0b114] text-4xl font-bold py-4 px-12 flex items-center justify-center gap-6 w-full shadow-[6px_6px_0px_rgba(0,0,0,1)]">
+                        הוסף לעגלה
+                        <span class="text-6xl font-black leading-none mb-2">+</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal z-[200]">
+        <div class="dvd-menu-box w-[800px] text-center relative">
+            <button onclick="closeModal()" class="close-btn absolute top-4 left-6 text-[40px] font-bold text-black hover:text-[#eb2831] cursor-pointer">&times;</button>
+            <h2 id="modalTitle" class="text-4xl font-bold mb-6 text-[#eb2831]"></h2>
+            <p id="modalText" class="text-[32px] leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script>
+        function resizeArtboard() {
+            const artboard = document.getElementById('artboard');
+            const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            artboard.style.transform = `scale(${scale})`;
+        }
+        window.addEventListener('resize', resizeArtboard);
+        window.addEventListener('load', resizeArtboard);
+        
+        function openModal(text, title) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalText').innerText = text;
+            document.getElementById('infoModal').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('infoModal').classList.remove('active');
+        }
+        function showEpisodes() {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('shopScreen').classList.add('hidden');
+            document.getElementById('episodesScreen').classList.remove('hidden');
+        }
+        function showShop() {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('episodesScreen').classList.add('hidden');
+            document.getElementById('shopScreen').classList.remove('hidden');
+        }
+        function showHome() {
+            document.getElementById('episodesScreen').classList.add('hidden');
+            document.getElementById('shopScreen').classList.add('hidden');
+            document.getElementById('homeScreen').classList.remove('hidden');
+        }
+
+        let cartCount = 0;
+        function addToCart() {
+            cartCount++;
+            const badge = document.getElementById('cartBadge');
+            badge.innerText = cartCount;
+            badge.classList.remove('hidden'); 
+        }
+    </script>
+</body>
+</html>
